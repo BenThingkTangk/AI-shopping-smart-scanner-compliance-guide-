@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Shopping Agent Compliance Guide</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-teal-300-rgb: 50, 184, 198;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-300);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            flex-wrap: wrap;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .alert {
+            background: rgba(var(--color-teal-500-rgb), 0.1);
+            border: 1px solid var(--color-primary);
+            border-radius: var(--radius-base);
+            padding: 1rem 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--color-border);
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            color: var(--color-text);
+        }
+
+        .tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section h2 {
+            font-size: 1.375rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .section h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin: 1.25rem 0 0.75rem;
+            color: var(--color-text);
+        }
+
+        .risk-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9375rem;
+        }
+
+        .risk-table th,
+        .risk-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .risk-table th {
+            background: rgba(var(--color-brown-600-rgb), 0.05);
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .risk-critical {
+            background: rgba(192, 21, 47, 0.15);
+            color: var(--color-red-500);
+            border: 1px solid rgba(192, 21, 47, 0.25);
+        }
+
+        .risk-high {
+            background: rgba(168, 75, 47, 0.15);
+            color: var(--color-orange-500);
+            border: 1px solid rgba(168, 75, 47, 0.25);
+        }
+
+        .risk-medium {
+            background: rgba(var(--color-teal-500-rgb), 0.15);
+            color: var(--color-primary);
+            border: 1px solid rgba(var(--color-teal-500-rgb), 0.25);
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .checklist li {
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            background: rgba(var(--color-brown-600-rgb), 0.03);
+            border-radius: var(--radius-base);
+            border-left: 3px solid var(--color-primary);
+        }
+
+        .checklist li:before {
+            content: "✓";
+            color: var(--color-primary);
+            font-weight: bold;
+            margin-right: 0.75rem;
+        }
+
+        .mitigation-card {
+            background: rgba(var(--color-teal-500-rgb), 0.05);
+            border: 1px solid rgba(var(--color-teal-500-rgb), 0.2);
+            border-radius: var(--radius-base);
+            padding: 1rem;
+            margin: 0.75rem 0;
+        }
+
+        .mitigation-card h4 {
+            color: var(--color-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--color-primary);
+        }
+
+        ul {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--color-text-secondary);
+        }
+
+        code {
+            background: rgba(var(--color-brown-600-rgb), 0.1);
+            padding: 0.125rem 0.375rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+
+        .framework-section {
+            background: rgba(var(--color-brown-600-rgb), 0.03);
+            border-left: 4px solid var(--color-primary);
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            border-radius: var(--radius-base);
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-base);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-warning {
+            background: rgba(168, 75, 47, 0.15);
+            color: var(--color-orange-500);
+            border: 1px solid rgba(168, 75, 47, 0.25);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header {
+                padding: 1rem;
+            }
+
+            .tabs {
+                gap: 0.25rem;
+            }
+
+            .tab {
+                padding: 0.625rem 1rem;
+                font-size: 0.875rem;
+            }
+
+            .risk-table {
+                font-size: 0.8125rem;
+            }
+
+            .risk-table th,
+            .risk-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>AI Shopping Agent Legal Compliance Guide</h1>
+            <div class="header-meta">
+                <span>📅 Updated: March 12, 2026</span>
+                <span>⚖️ Based on: Amazon v. Perplexity Ruling</span>
+                <span>🎯 For: Nirmata Holdings / AntimatterAI</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="alert">
+            <div class="alert-title">⚠️ Critical Legal Development</div>
+            <p>A federal judge has ordered Perplexity to stop AI agents from accessing Amazon, finding strong evidence of unauthorized account access and ToS violations. This ruling creates immediate compliance requirements for any AI shopping arbitrage engine that programmatically interacts with marketplaces.</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('overview')">Executive Overview</button>
+            <button class="tab" onclick="switchTab('risk-matrix')">Risk Matrix</button>
+            <button class="tab" onclick="switchTab('amazon')">Amazon Register</button>
+            <button class="tab" onclick="switchTab('mitigation')">Mitigations</button>
+            <button class="tab" onclick="switchTab('framework')">Control Framework</button>
+            <button class="tab" onclick="switchTab('practices')">Best Practices</button>
+        </div>
+
+        <div id="overview" class="tab-content active">
+            <div class="section">
+                <h2>What Happened</h2>
+                <p>US federal judge temporarily barred Perplexity's Comet AI browser from accessing Amazon, finding the company showed strong evidence that:</p>
+                <ul>
+                    <li>Perplexity accessed user accounts without Amazon's authorization</li>
+                    <li>The AI agents violated computer fraud and abuse laws</li>
+                    <li>Perplexity allegedly disguised browser traffic as Chrome to conceal activity</li>
+                    <li>The activity violated Amazon's Terms of Service regarding automation</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Impact on Your Arbitrage Engine</h2>
+                <p>The ruling primarily affects <strong>how you access marketplaces</strong>, not the arbitrage concept itself. Key considerations:</p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>🚨 High Risk</h3>
+                        <ul>
+                            <li>Logging into Amazon accounts to place orders</li>
+                            <li>Scraping without using official APIs</li>
+                            <li>Spoofing user agents or concealing automation</li>
+                            <li>Acting autonomously on user accounts</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>✅ Lower Risk</h3>
+                        <ul>
+                            <li>Using official Amazon APIs or affiliate programs</li>
+                            <li>Recommendation engine where user executes purchase</li>
+                            <li>Transparent identification of your agent</li>
+                            <li>Operating within marketplace terms</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>🎯 Strategic Moves</h3>
+                        <ul>
+                            <li>Map where you programmatically log in and act</li>
+                            <li>Build "compliance mode" using only allowed APIs</li>
+                            <li>Create merchant-specific adapters</li>
+                            <li>Add UX for arbitrage insights without direct action</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Decision Framework</h2>
+                <p>Three strategic postures for Amazon access:</p>
+                
+                <div class="mitigation-card">
+                    <h4>Option 1: Full Autonomy (Highest Risk)</h4>
+                    <p>Continue autonomous login and checkout. Requires robust legal defense, extensive logging, explicit user consent, and readiness for legal challenge.</p>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Option 2: Assist-Only Mode (Moderate Risk)</h4>
+                    <p>AI provides arbitrage insights and pre-fills cart, but user confirms final purchase. Significantly reduces "unauthorized action" exposure.</p>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Option 3: API/Affiliate Only (Lowest Risk)</h4>
+                    <p>Migrate to official Amazon Product Advertising API and affiliate links. Limits automation scope but ensures compliance.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="risk-matrix" class="tab-content">
+            <div class="section">
+                <h2>Liability Vector Matrix</h2>
+                <p>Critical questions organized by legal risk area:</p>
+
+                <table class="risk-table">
+                    <thead>
+                        <tr>
+                            <th>Area</th>
+                            <th>Liability Vector</th>
+                            <th>Critical Questions</th>
+                            <th>Risk Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Access Control</strong></td>
+                            <td>Authorization / CFAA</td>
+                            <td>Do we log into Amazon using stored credentials to act on user's behalf?</td>
+                            <td><span class="risk-badge risk-critical">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>Terms of Service</td>
+                            <td>Do our flows violate "no bots/agents/automation" clauses in ToS?</td>
+                            <td><span class="risk-badge risk-critical">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agent Behavior</strong></td>
+                            <td>Unauthorized Actions</td>
+                            <td>Do agents add to cart, purchase, or modify account autonomously?</td>
+                            <td><span class="risk-badge risk-critical">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>Consumer Protection</td>
+                            <td>Could autonomous actions create unexpected charges or wrong items?</td>
+                            <td><span class="risk-badge risk-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Identity</strong></td>
+                            <td>Deception / Spoofing</td>
+                            <td>Do we spoof user agents or conceal that traffic is AI/automation?</td>
+                            <td><span class="risk-badge risk-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>Platform Rules</td>
+                            <td>Do we violate policies requiring honest identification of tools?</td>
+                            <td><span class="risk-badge risk-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data Handling</strong></td>
+                            <td>Privacy / Misuse</td>
+                            <td>Do we store session tokens, order history, addresses server-side?</td>
+                            <td><span class="risk-badge risk-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>Data Rights</td>
+                            <td>Do we aggregate or train models on marketplace data vendors forbid?</td>
+                            <td><span class="risk-badge risk-medium">Medium</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>User Consent</strong></td>
+                            <td>Informed Consent</td>
+                            <td>Do users see clear explanation that AI will log in and act in account?</td>
+                            <td><span class="risk-badge risk-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>Remediation</td>
+                            <td>Do we have clear flows for "AI made bad purchase" and refunds?</td>
+                            <td><span class="risk-badge risk-medium">Medium</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Business Model</strong></td>
+                            <td>Unfair Competition</td>
+                            <td>Are we bypassing official API/affiliate programs they provide?</td>
+                            <td><span class="risk-badge risk-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Architecture</strong></td>
+                            <td>Kill-Switch</td>
+                            <td>Can we disable autonomous access per merchant if legally challenged?</td>
+                            <td><span class="risk-badge risk-critical">Critical</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="amazon" class="tab-content">
+            <div class="section">
+                <h2>Amazon-Specific Risk Register</h2>
+                
+                <table class="risk-table">
+                    <thead>
+                        <tr>
+                            <th>Risk ID</th>
+                            <th>Vector</th>
+                            <th>Likelihood</th>
+                            <th>Impact</th>
+                            <th>Overall</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>A1</strong></td>
+                            <td>Unauthorized account access / CFAA exposure</td>
+                            <td>Med–High</td>
+                            <td>High</td>
+                            <td><span class="risk-badge risk-critical">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>A2</strong></td>
+                            <td>ToS breach (automation, bots, scraping)</td>
+                            <td>High</td>
+                            <td>High</td>
+                            <td><span class="risk-badge risk-critical">Critical</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>A3</strong></td>
+                            <td>Deception / spoofing identity</td>
+                            <td>Medium</td>
+                            <td>High</td>
+                            <td><span class="risk-badge risk-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>A4</strong></td>
+                            <td>Data handling of credentials, tokens, history</td>
+                            <td>Medium</td>
+                            <td>High</td>
+                            <td><span class="risk-badge risk-high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>A5</strong></td>
+                            <td>Consumer harm from bad autonomous purchases</td>
+                            <td>Medium</td>
+                            <td>Med–High</td>
+                            <td><span class="risk-badge risk-high">Medium–High</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>A6</strong></td>
+                            <td>Ignoring official APIs / affiliate channels</td>
+                            <td>Medium</td>
+                            <td>Med–High</td>
+                            <td><span class="risk-badge risk-high">Medium–High</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>A1: Unauthorized Access / "Intrusion"</h2>
+                <p><strong>Core Issue:</strong> Amazon convinced a judge that AI agents accessing user accounts without Amazon's authorization constitute "intrusion" into systems.</p>
+                
+                <h3>Triggers</h3>
+                <ul>
+                    <li>Logging into Amazon with stored user credentials from your servers</li>
+                    <li>Running headless/automated sessions taking account-level actions without explicit user action</li>
+                    <li>Remote bot running many accounts versus normal logged-in user</li>
+                </ul>
+
+                <h3>Mitigations</h3>
+                <div class="mitigation-card">
+                    <h4>User-Side Execution</h4>
+                    <p>Shift to browser extension or local agent where possible so Amazon sees normal logged-in user, not remote bot.</p>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Explicit Per-Merchant Consent</h4>
+                    <p>Implement: "Authorize AI to act inside your Amazon account for X, Y, Z actions" with comprehensive logs.</p>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Assist-and-Confirm Mode</h4>
+                    <p>Limit to "assist and pre-fill, user clicks to confirm" rather than fully autonomous checkout.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>A2: Terms of Service Violations</h2>
+                <p><strong>Core Issue:</strong> Automation and scraping against Amazon's explicit policies is central to their complaint.</p>
+                
+                <h3>Triggers</h3>
+                <ul>
+                    <li>Automated carting/ordering outside sanctioned programs</li>
+                    <li>Large-scale scraping of product pages, pricing, reviews without official APIs</li>
+                    <li>Not respecting technical controls (robots.txt, rate limits)</li>
+                </ul>
+
+                <h3>Mitigations</h3>
+                <div class="mitigation-card">
+                    <h4>Endpoint Inventory</h4>
+                    <p>Document exactly which Amazon endpoints you hit and how (frequency, patterns, methods).</p>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Migrate to Official Interfaces</h4>
+                    <p>Product Advertising API, affiliate structures, licensed data providers. Treat HTML scraping as fallback, not default.</p>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Technical Compliance</h4>
+                    <p>Rate-limit, comply with robots.txt, respect anti-bot signals. Be prepared to disable entirely if challenged.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>A3: Deception / Spoofing</h2>
+                <p><strong>Core Issue:</strong> Amazon alleged Comet disguised traffic as Chrome to hide AI agent activity.</p>
+                
+                <h3>Triggers</h3>
+                <ul>
+                    <li>Presenting traffic as regular browser while orchestrating at scale from small IP pool</li>
+                    <li>Deliberate obfuscation that traffic is automated to evade detection</li>
+                    <li>User-agent spoofing or IP masking with intent to hide automation</li>
+                </ul>
+
+                <h3>Mitigations</h3>
+                <div class="mitigation-card">
+                    <h4>Eliminate Spoofing</h4>
+                    <p>Stop any spoofing behaviors (UA strings, IP masking to hide automation). Use realistic but transparent policies.</p>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Honest Identification</h4>
+                    <p>Log where you deviate from standard behavior and why. Defense should be "we don't deceive Amazon."</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>A4: Credentials, Tokens, and Data Handling</h2>
+                <p><strong>Core Issue:</strong> Holding user credentials, session cookies, order history creates security, privacy, and misuse exposure.</p>
+                
+                <h3>Triggers</h3>
+                <ul>
+                    <li>Centralized storage of Amazon passwords or tokens on your servers</li>
+                    <li>Using data to run background arbitrage beyond user expectations</li>
+                    <li>Inadequate encryption, access controls, or retention policies</li>
+                </ul>
+
+                <h3>Mitigations</h3>
+                <div class="mitigation-card">
+                    <h4>Avoid Raw Credentials</h4>
+                    <p>Use OAuth-style flows or platform-provided auth. Never store raw passwords.</p>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Token Security</h4>
+                    <p>Encrypt tokens, restrict per-merchant, enforce least privilege (read-only vs write). Set strict retention/deletion.</p>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Audit Logging</h4>
+                    <p>Build auditable logs of every Amazon action performed per user authorization.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>A5: Consumer Harm from AI Purchases</h2>
+                <p><strong>Core Issue:</strong> Regulators can argue users were harmed by opaque AI behavior even if Amazon is plaintiff.</p>
+                
+                <h3>Triggers</h3>
+                <ul>
+                    <li>Wrong items, quantities, or shipping addresses due to agent decisions</li>
+                    <li>Ordering patterns that look like fraud (high-value items, frequent returns)</li>
+                    <li>Lack of transparency in AI decision-making</li>
+                </ul>
+
+                <h3>Mitigations</h3>
+                <div class="mitigation-card">
+                    <h4>Two-Step Commit UX</h4>
+                    <p>Agent proposes basket + rationale, user confirms before checkout.</p>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Guardrails</h4>
+                    <p>Price caps, merchant reputational filters, location/address confirmation before purchase.</p>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Clear User Terms</h4>
+                    <p>Explain risk, responsibilities, and remediation policy (refunds, credits, dispute processes).</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>A6: Bypassing Official Amazon Channels</h2>
+                <p><strong>Core Issue:</strong> Courts sympathize when platforms offer official APIs/affiliate programs and third parties circumvent them.</p>
+                
+                <h3>Triggers</h3>
+                <ul>
+                    <li>Using automation primarily to avoid API constraints, affiliate rules, or fees</li>
+                    <li>Business model heavily dependent on unapproved access</li>
+                    <li>No attempt to use sanctioned integration methods</li>
+                </ul>
+
+                <h3>Mitigations</h3>
+                <div class="mitigation-card">
+                    <h4>Feasibility Assessment</h4>
+                    <p>Serious evaluation of building arbitrage logic on Product Advertising API and affiliate links.</p>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Workflow Isolation</h4>
+                    <p>If high-value workflows need non-API automation, isolate them, limit scale, feature-flag per merchant.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="mitigation" class="tab-content">
+            <div class="section">
+                <h2>Top Priority Mitigations</h2>
+                
+                <div class="mitigation-card">
+                    <h4>Priority 1: Implement Merchant Kill-Switch</h4>
+                    <p><strong>Timeline:</strong> Immediate (within 1 week)</p>
+                    <p><strong>Action:</strong> Build global feature flag that can disable all autonomous access for specific merchant (starting with Amazon) within minutes of legal challenge.</p>
+                    <ul>
+                        <li>Code-level enforcement (not just config)</li>
+                        <li>Admin dashboard toggle</li>
+                        <li>Automatic logging of all disabled operations</li>
+                        <li>Notification system for engineering/legal teams</li>
+                    </ul>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Priority 2: Eliminate Spoofing Behaviors</h4>
+                    <p><strong>Timeline:</strong> 2 weeks</p>
+                    <p><strong>Action:</strong> Audit and remove any user-agent spoofing or traffic obfuscation designed to hide automation.</p>
+                    <ul>
+                        <li>Review all HTTP headers sent to Amazon</li>
+                        <li>Use transparent, identifiable agent strings</li>
+                        <li>Document legitimate reasons for any non-standard behavior</li>
+                        <li>Implement honest identification policy</li>
+                    </ul>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Priority 3: Enhance User Consent Flows</h4>
+                    <p><strong>Timeline:</strong> 3-4 weeks</p>
+                    <p><strong>Action:</strong> Build explicit, granular consent mechanism for Amazon access.</p>
+                    <ul>
+                        <li>Clear explanation: "AI will log in and act inside your Amazon account"</li>
+                        <li>Granular toggles per merchant and action type</li>
+                        <li>Comprehensive audit logs per user authorization</li>
+                        <li>Easy revocation mechanism</li>
+                    </ul>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Priority 4: Migrate to Assist-Only Mode (Amazon)</h4>
+                    <p><strong>Timeline:</strong> 4-6 weeks</p>
+                    <p><strong>Action:</strong> Implement "two-step commit" UX for Amazon specifically.</p>
+                    <ul>
+                        <li>AI analyzes arbitrage opportunities and pre-fills cart</li>
+                        <li>User reviews and confirms final purchase</li>
+                        <li>Maintain full autonomy for other, lower-risk merchants</li>
+                        <li>Monitor regulatory developments for future scope decisions</li>
+                    </ul>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Priority 5: Credential Security Overhaul</h4>
+                    <p><strong>Timeline:</strong> 6-8 weeks</p>
+                    <p><strong>Action:</strong> Eliminate centralized credential storage, migrate to secure token management.</p>
+                    <ul>
+                        <li>Never store raw passwords</li>
+                        <li>Implement OAuth-style flows where possible</li>
+                        <li>Encrypt all tokens at rest and in transit</li>
+                        <li>Per-merchant token scoping with least privilege</li>
+                        <li>Automated token rotation and expiration</li>
+                    </ul>
+                </div>
+
+                <div class="mitigation-card">
+                    <h4>Priority 6: Official API Migration Path</h4>
+                    <p><strong>Timeline:</strong> 8-12 weeks</p>
+                    <p><strong>Action:</strong> Build Amazon Product Advertising API integration as primary data source.</p>
+                    <ul>
+                        <li>Product search and pricing via official API</li>
+                        <li>Affiliate link generation for purchases</li>
+                        <li>HTML scraping only as documented fallback</li>
+                        <li>Rate limiting and respect for technical controls</li>
+                        <li>Compliance documentation for each endpoint used</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Longer-Term Strategic Mitigations</h2>
+                
+                <ul class="checklist">
+                    <li>Develop merchant-specific adapter architecture with pluggable compliance modes</li>
+                    <li>Build comprehensive logging: user, merchant, action, consent, IP, timestamp</li>
+                    <li>Create legal defense documentation package (ToS compliance, consent flows, user benefits)</li>
+                    <li>Establish monitoring for marketplace ToS changes and enforcement patterns</li>
+                    <li>Build automated compliance testing suite (ToS adherence, rate limits, auth flows)</li>
+                    <li>Develop relationship with Amazon's API/partner teams for sanctioned access paths</li>
+                    <li>Create user education materials explaining AI behavior, risks, and remediation</li>
+                    <li>Establish clear dispute resolution and refund processes for AI errors</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="framework" class="tab-content">
+            <div class="section">
+                <h2>Control Framework for Amazon Access</h2>
+                
+                <div class="framework-section">
+                    <h3>Policy Layer</h3>
+                    <ul>
+                        <li><strong>Amazon Mode Constants:</strong> Define in code configuration
+                            <ul>
+                                <li><code>AMAZON_API_FIRST = true</code> - Prioritize official APIs</li>
+                                <li><code>AMAZON_SPOOFING_ALLOWED = false</code> - No user-agent deception</li>
+                                <li><code>AMAZON_BULK_SCRAPING = false</code> - No large-scale HTML scraping</li>
+                                <li><code>AMAZON_USER_CONFIRMED_CHECKOUT = true</code> - User must confirm purchases</li>
+                            </ul>
+                        </li>
+                        <li><strong>Internal Amazon Access Policy:</strong> Document that engineering, product, and sales must follow
+                            <ul>
+                                <li>No autonomous checkout without explicit user confirmation</li>
+                                <li>Transparent identification of all traffic</li>
+                                <li>Respect for technical controls (robots.txt, rate limits)</li>
+                                <li>Use of official APIs where available</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="framework-section">
+                    <h3>Technical Enforcement</h3>
+                    <ul>
+                        <li><strong>Merchant-Specific Adapters:</strong>
+                            <ul>
+                                <li>Pluggable architecture per marketplace</li>
+                                <li>Can be switched to: read-only, API-only, assist-only, or disabled</li>
+                                <li>Version controlled configurations</li>
+                            </ul>
+                        </li>
+                        <li><strong>Central Kill-Switch:</strong>
+                            <ul>
+                                <li>Feature flag: <code>MERCHANTS.AMAZON.ENABLED</code></li>
+                                <li>Can disable all Amazon automation within minutes</li>
+                                <li>Triggers automatic notifications to legal/engineering teams</li>
+                                <li>Logs all disabled operations for audit</li>
+                            </ul>
+                        </li>
+                        <li><strong>Rate Limiting & Throttling:</strong>
+                            <ul>
+                                <li>Per-user request limits</li>
+                                <li>Global Amazon endpoint limits</li>
+                                <li>Exponential backoff on errors</li>
+                                <li>Respect for Retry-After headers</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="framework-section">
+                    <h3>Logging & Evidence</h3>
+                    <ul>
+                        <li><strong>Per-Action Audit Logs:</strong> Every Amazon interaction must log:
+                            <ul>
+                                <li>User ID and consent timestamp</li>
+                                <li>Amazon account identifier</li>
+                                <li>Action type (browse, cart, checkout, cancel)</li>
+                                <li>Items and prices involved</li>
+                                <li>IP address and user agent used</li>
+                                <li>UX flow (autonomous vs user-confirmed)</li>
+                                <li>Timestamp (UTC)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Consent Audit Trail:</strong>
+                            <ul>
+                                <li>When user granted Amazon access permission</li>
+                                <li>Which specific actions were authorized</li>
+                                <li>Consent language shown to user (versioned)</li>
+                                <li>When/if consent was revoked</li>
+                            </ul>
+                        </li>
+                        <li><strong>Retention Policy:</strong>
+                            <ul>
+                                <li>Action logs: 7 years (legal defense)</li>
+                                <li>Consent records: Indefinite (while user active + 7 years)</li>
+                                <li>Session tokens: 30 days max, encrypted at rest</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="framework-section">
+                    <h3>Compliance Monitoring</h3>
+                    <ul>
+                        <li><strong>Automated Checks:</strong>
+                            <ul>
+                                <li>Daily scan for spoofing behaviors in traffic logs</li>
+                                <li>Weekly ToS adherence audit (rate limits, endpoints, methods)</li>
+                                <li>Monthly security review of credential storage</li>
+                            </ul>
+                        </li>
+                        <li><strong>Manual Reviews:</strong>
+                            <ul>
+                                <li>Quarterly legal review of Amazon access patterns</li>
+                                <li>Bi-annual penetration testing of credential security</li>
+                                <li>Annual comprehensive compliance audit</li>
+                            </ul>
+                        </li>
+                        <li><strong>Alert Triggers:</strong>
+                            <ul>
+                                <li>Unusual spike in Amazon API errors</li>
+                                <li>User complaints about unauthorized purchases</li>
+                                <li>Detection of any spoofing or deceptive practices</li>
+                                <li>Amazon ToS updates detected</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Decision Tree: Amazon Integration Mode</h2>
+                
+                <div style="background: rgba(var(--color-brown-600-rgb), 0.03); padding: 1.5rem; border-radius: var(--radius-base); margin: 1rem 0;">
+                    <p><strong>Question 1:</strong> Are we willing to accept critical legal risk for full Amazon autonomy?</p>
+                    <ul>
+                        <li><strong>YES</strong> → Implement all Priority 1-6 mitigations + comprehensive logging + legal defense budget</li>
+                        <li><strong>NO</strong> → Proceed to Question 2</li>
+                    </ul>
+
+                    <p style="margin-top: 1rem;"><strong>Question 2:</strong> Can arbitrage engine provide value with assist-only mode?</p>
+                    <ul>
+                        <li><strong>YES</strong> → Implement two-step commit UX (agent recommends, user confirms)</li>
+                        <li><strong>NO</strong> → Proceed to Question 3</li>
+                    </ul>
+
+                    <p style="margin-top: 1rem;"><strong>Question 3:</strong> Can we build viable product on Amazon official APIs + affiliate links?</p>
+                    <ul>
+                        <li><strong>YES</strong> → Migrate to API-first architecture, accept scope limitations</li>
+                        <li><strong>NO</strong> → Disable Amazon, focus on other marketplaces with clearer compliance paths</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="practices" class="tab-content">
+            <div class="section">
+                <h2>Best Practices for AI Shopping Agent Compliance</h2>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>1. Transparency First</h3>
+                        <ul>
+                            <li>Clearly identify your agent in all traffic</li>
+                            <li>Never spoof user agents or conceal automation</li>
+                            <li>Be honest about what the AI does with user accounts</li>
+                            <li>Document all access patterns and behaviors</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>2. Explicit User Consent</h3>
+                        <ul>
+                            <li>Show clear language about account access</li>
+                            <li>Granular toggles for different actions</li>
+                            <li>Easy revocation mechanisms</li>
+                            <li>Comprehensive consent audit trails</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>3. API-First Architecture</h3>
+                        <ul>
+                            <li>Use official APIs wherever available</li>
+                            <li>Affiliate programs for purchases when possible</li>
+                            <li>HTML scraping only as documented fallback</li>
+                            <li>Respect rate limits and technical controls</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>4. Security by Design</h3>
+                        <ul>
+                            <li>Never store raw passwords</li>
+                            <li>Encrypt all tokens and credentials</li>
+                            <li>Implement least privilege access</li>
+                            <li>Automated rotation and expiration</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>5. User Protection</h3>
+                        <ul>
+                            <li>Two-step commit for high-risk actions</li>
+                            <li>Price caps and guardrails</li>
+                            <li>Clear dispute resolution processes</li>
+                            <li>Easy refund/remediation mechanisms</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>6. Merchant Adaptability</h3>
+                        <ul>
+                            <li>Pluggable architecture per marketplace</li>
+                            <li>Quick compliance mode switching</li>
+                            <li>Global kill-switches ready</li>
+                            <li>Per-merchant policy enforcement</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>7. Comprehensive Logging</h3>
+                        <ul>
+                            <li>Every action tied to user consent</li>
+                            <li>Complete audit trails for legal defense</li>
+                            <li>Structured data for analysis</li>
+                            <li>Long retention for liability protection</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>8. Continuous Monitoring</h3>
+                        <ul>
+                            <li>Track marketplace ToS changes</li>
+                            <li>Monitor enforcement patterns</li>
+                            <li>Alert on unusual access patterns</li>
+                            <li>Regular compliance audits</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>9. Legal Preparedness</h3>
+                        <ul>
+                            <li>Document compliance efforts</li>
+                            <li>Maintain defense packages</li>
+                            <li>Quick response protocols</li>
+                            <li>Budget for legal challenges</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>10. User Education</h3>
+                        <ul>
+                            <li>Explain AI behavior clearly</li>
+                            <li>Set realistic expectations</li>
+                            <li>Communicate risks and benefits</li>
+                            <li>Provide control and visibility</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Compliance Checklist for New Marketplace Integration</h2>
+                
+                <ul class="checklist">
+                    <li>Review marketplace Terms of Service for automation restrictions</li>
+                    <li>Identify official APIs, affiliate programs, or sanctioned access methods</li>
+                    <li>Document technical controls (robots.txt, rate limits, authentication)</li>
+                    <li>Design merchant-specific adapter with configurable compliance modes</li>
+                    <li>Implement transparent user-agent identification</li>
+                    <li>Build explicit user consent flow for this marketplace</li>
+                    <li>Set up comprehensive action logging per marketplace policy</li>
+                    <li>Configure rate limiting and throttling per marketplace limits</li>
+                    <li>Implement kill-switch for emergency compliance shutoff</li>
+                    <li>Create user-facing documentation explaining access and behavior</li>
+                    <li>Establish monitoring for ToS changes and enforcement updates</li>
+                    <li>Document legal rationale and compliance posture for this merchant</li>
+                    <li>Set up alerts for unusual patterns or errors</li>
+                    <li>Test dispute resolution and refund flows</li>
+                    <li>Complete legal review before production launch</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Red Flags: High-Risk Behaviors to Eliminate</h2>
+                
+                <div class="status-indicator status-warning" style="display: block; margin-bottom: 1rem;">
+                    ⚠️ If any of these apply to your current implementation, address immediately
+                </div>
+
+                <ul class="checklist">
+                    <li>Spoofing user agents to appear as standard browsers (Chrome, Safari)</li>
+                    <li>Storing raw user passwords for marketplace accounts</li>
+                    <li>Making autonomous purchases without user confirmation step</li>
+                    <li>Operating without explicit per-marketplace user consent</li>
+                    <li>Ignoring robots.txt or documented API rate limits</li>
+                    <li>Scraping at scale without using official APIs when available</li>
+                    <li>Routing traffic to obscure origin or automation nature</li>
+                    <li>No ability to quickly disable access per marketplace</li>
+                    <li>Incomplete or missing audit logs for account actions</li>
+                    <li>No clear user remediation process for AI errors</li>
+                    <li>Operating in violation of documented marketplace ToS</li>
+                    <li>Lack of encryption for stored credentials or session tokens</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Communication Templates</h2>
+                
+                <h3>User Consent Language (Amazon)</h3>
+                <div style="background: rgba(var(--color-teal-500-rgb), 0.05); padding: 1rem; border-radius: var(--radius-base); border-left: 3px solid var(--color-primary); margin: 1rem 0;">
+                    <p><strong>Authorization Request:</strong></p>
+                    <p style="margin-top: 0.5rem;">"To provide arbitrage recommendations and assist with purchases on Amazon, our AI agent will:</p>
+                    <ul style="margin-top: 0.5rem;">
+                        <li>Access your Amazon account using your credentials</li>
+                        <li>Search for products and compare prices</li>
+                        <li>Pre-fill your shopping cart with recommended items</li>
+                        <li>Present purchase options for your final confirmation</li>
+                    </ul>
+                    <p style="margin-top: 0.5rem;">The AI will <strong>not</strong> complete purchases without your explicit confirmation. You can revoke this authorization at any time from your account settings."</p>
+                </div>
+
+                <h3>Legal Response Template (Marketplace Challenge)</h3>
+                <div style="background: rgba(var(--color-teal-500-rgb), 0.05); padding: 1rem; border-radius: var(--radius-base); border-left: 3px solid var(--color-primary); margin: 1rem 0;">
+                    <p><strong>Initial Response Points:</strong></p>
+                    <ul style="margin-top: 0.5rem;">
+                        <li>Acknowledge receipt and take immediate action (kill-switch activation)</li>
+                        <li>Provide evidence of explicit user consent and authorization</li>
+                        <li>Document compliance measures (logging, rate limiting, ToS adherence)</li>
+                        <li>Demonstrate transparent identification practices (no spoofing)</li>
+                        <li>Show user protection mechanisms (confirmations, guardrails, dispute resolution)</li>
+                        <li>Offer to collaborate on compliant access methods (API partnership)</li>
+                        <li>Present user benefits case (choice, convenience, price optimization)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
